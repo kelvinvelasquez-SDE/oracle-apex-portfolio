@@ -1,67 +1,66 @@
-# Oracle APEX Portfolio Labs
+# Oracle APEX Portfolio — Módulo Enterprise de Compras
 
-Laboratorios públicos para demostrar dominio de **Oracle Database**, **PL/SQL** y **Oracle APEX**.  
-Pensado como portfolio técnico y material para posts en LinkedIn.
+Portfolio técnico de **alto impacto** para roles **Oracle APEX Developer / PL/SQL / DBA junior-mid**.
 
-## Stack
+No es un CRUD académico. Es un módulo cercano a lo que viven Finanzas, Compras y TI a diario:
 
-| Componente | Versión / nota |
-|------------|----------------|
-| Oracle Database Free | 23ai / 26ai |
-| Oracle APEX | 26.1 |
-| ORDS | 26.x |
-| Runtime | Docker Compose |
+> **Solicitudes de Compra → Flujo de Aprobación → Control presupuestal → Auditoría**
+
+## Repo
+
+https://github.com/kelvinvelasquez-SDE/oracle-apex-portfolio
+
+## Qué demuestra (nivel empresa)
+
+| Capacidad | Evidencia en el repo |
+|-----------|----------------------|
+| Modelado relacional serio | `scripts/10_compras_schema.sql` |
+| Reglas de negocio en PL/SQL | `PKG_COMPRAS` en `scripts/11_compras_package.sql` |
+| Flujo de estados | BORRADOR → EN_APROBACION → APROBADA/RECHAZADA/CANCELADA |
+| Presupuesto por centro de costo | bloqueo si no hay disponible |
+| Aprobador por límite de monto | selección automática |
+| Auditoría de decisiones | `auditoria_eventos` |
+| Vistas operativas | bandeja, KPI, consumo presupuestal |
+| UI APEX (siguiente lab) | Dashboard + IR/IG + Authorization Schemes |
 
 ## Labs
 
 | Lab | Tema | Estado |
 |-----|------|--------|
-| [01 — Schema Design](labs/01-schema-design/) | Modelo relacional, vistas, PL/SQL | Listo |
-| 02 — APEX App Builder | App Gestión de Proyectos | En progreso |
-| 03 — Dashboard & Charts | KPIs y reportes interactivos | Pendiente |
-| 04 — Security & Roles | Autenticación / autorización APEX | Pendiente |
+| [01 Schema Design](labs/01-schema-design/) | Modelo compras/aprobaciones | Listo |
+| [02 PL/SQL Workflow](labs/02-plsql-workflow/) | Package + escenarios | Listo |
+| [03 APEX Operations UI](labs/03-apex-operations-ui/) | App operativa | En construcción |
+| 04 Security & Roles | Authorization schemes | Pendiente |
+| 05 ORDS REST | API de estado de solicitud | Pendiente |
 
 ## Quick start (local)
 
 ```bash
 docker compose up -d
-# Espera a que Oracle esté healthy (~2–5 min la primera vez)
 
-docker exec -i oracle-apex-demo sqlplus -s sys/Welcome12345@FREEPDB1 as sysdba < scripts/01_create_schema.sql
-docker exec -i oracle-apex-demo sqlplus -s gestion_proyectos/Welcome12345@FREEPDB1 < scripts/03_load_data_clean.sql
-
-./check-apex.sh
+docker exec -i oracle-apex-demo sqlplus -s sys/Welcome12345@FREEPDB1 as sysdba < scripts/10_compras_schema.sql
+docker exec -i oracle-apex-demo sqlplus -s sys/Welcome12345@FREEPDB1 as sysdba < scripts/11_compras_package.sql
+docker exec -i oracle-apex-demo sqlplus -s sys/Welcome12345@FREEPDB1 as sysdba < scripts/12_compras_seed_demo.sql
 ```
 
-Abre: [http://localhost:8080/ords/apex](http://localhost:8080/ords/apex)
+APEX local: http://localhost:8080/ords/apex
 
-> Credenciales locales de demo están en el README de cada lab / setup.  
-> **Nunca** subas `VAULT.ENV`, `.env` ni secretos reales.
+## Demo pública
 
-## Estructura
+URL objetivo: https://apex.titancloud-enterprise.com  
+Detalle de deploy: [deploy/README.md](deploy/README.md)
 
-```text
-.
-├── docker-compose.yml          # Oracle + ORDS local
-├── scripts/                    # SQL reproducibles
-├── labs/                       # Laboratorios documentados
-├── deploy/                     # Compose + Caddy para VPS
-├── docs/LINKEDIN_POSTS.md      # Borradores de posts
-└── apps/                       # Exportaciones APEX (.sql)
-```
+## Posts LinkedIn
 
-## Demo pública (VPS)
+Borradores listos en [docs/LINKEDIN_POSTS.md](docs/LINKEDIN_POSTS.md)
 
-Ver [deploy/README.md](deploy/README.md).  
-URL objetivo: `https://apex.titancloud-enterprise.com`
+## Stack
 
-## Skills que demuestra este repo
-
-- Instalación reproducible Oracle + APEX + ORDS con Docker
-- Modelado de datos e integridad referencial
-- PL/SQL y vistas de negocio
-- Flujo App Builder (CRUD / reportes)
-- Deploy detrás de reverse proxy con HTTPS
+- Oracle Database Free 23ai/26ai
+- Oracle APEX 26.x
+- ORDS
+- Docker Compose
+- Caddy (HTTPS en VPS)
 
 ## Autor
 
@@ -69,4 +68,4 @@ Kelvin Velásquez — [GitHub](https://github.com/kelvinvelasquez-SDE)
 
 ## Licencia
 
-MIT (código de labs y scripts). Oracle Database / APEX son productos de Oracle; respeta sus términos de licencia Free / Developer.
+MIT para scripts/labs del portfolio. Oracle Database/APEX: términos de Oracle.

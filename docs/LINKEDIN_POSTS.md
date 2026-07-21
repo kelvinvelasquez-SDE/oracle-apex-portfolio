@@ -1,60 +1,64 @@
-# Plantillas de posts para LinkedIn
+# Posts LinkedIn — tono profesional (alto impacto)
 
-Usa estos borradores cuando publiques cada laboratorio. Ajusta con capturas reales.
-
-## Post 1 — Entorno local Oracle APEX listo
+## Post 1 — El problema real, no el tutorial
 
 **Hook**
-Acabo de montar un laboratorio profesional de Oracle APEX + Oracle Database Free + ORDS en Docker.
+En empresas con Oracle, las compras no fallan por falta de pantallas. Fallan por falta de reglas.
 
 **Cuerpo**
-No solo “lo instalé”. Dejé un stack reproducible con:
-- Oracle Database Free 23ai/26ai
-- Oracle APEX 26.1
-- ORDS como gateway HTTP
-- Esquema relacional de gestión de proyectos (empleados, cargos, departamentos, asignaciones)
-- Scripts SQL versionados y documentados
+Estoy publicando un laboratorio open-source de un módulo real:
 
-**Por qué importa**
-En roles de DBA Oracle / Developer APEX, lo que se valora es poder levantar, modelar, demostrar y documentar. Eso es exactamente lo que estoy construyendo en público.
+**Solicitudes de Compra + Flujo de Aprobación + Control presupuestal + Auditoría**
+
+Lo que incluye (backend primero):
+- Máquina de estados (`BORRADOR → EN_APROBACION → APROBADA/RECHAZADA`)
+- Validación de presupuesto por centro de costo
+- Asignación de aprobador por límite de monto
+- Package PL/SQL (`PKG_COMPRAS`) con errores de negocio controlados
+- Trail de auditoría de cada decisión
+
+No es un CRUD. Es el tipo de lógica que ves en ERP / procurement todos los días.
 
 **CTA**
-Repo: [URL del repo]
-Si trabajas con Oracle/APEX, ¿qué laboratorio te gustaría ver después: tuning SQL, seguridad o un dashboard APEX completo?
+Repo: https://github.com/kelvinvelasquez-SDE/oracle-apex-portfolio
+
+Si trabajas con Oracle APEX/DBA: ¿en tu empresa la regla vive en la base o solo en la UI?
+
+`#OracleAPEX` `#PLSQL` `#OracleDatabase` `#Procurement` `#EnterpriseSoftware`
 
 ---
 
-## Post 2 — Modelo de datos + PL/SQL
+## Post 2 — Demostración del flujo
 
 **Hook**
-Lab 01: diseñé un modelo relacional de gestión de proyectos en Oracle y lo dejé listo para APEX.
+Flujo real: solicitud de laptops → validación de presupuesto → bandeja del aprobador → decisión auditada.
 
 **Cuerpo**
-Incluye:
-- Normalización con FKs e índices
-- Vistas de negocio (`v_empleados_completo`, `v_resumen_proyectos`)
-- Procedimiento `sp_resumen_salarios`
-- Datos semilla para demos
+Escenarios del lab:
+1. Solicitud alta prioridad en aprobación (bandeja viva)
+2. Capacitación APEX aprobada (presupuesto reservado)
+3. Compra rechazada con comentario de negocio
 
-**CTA**
-Código en el repo. Próximo: App Builder + dashboard interactivo.
+Todo ejecutado con `PKG_COMPRAS`, no con updates manuales.
+
+Próximo: UI APEX (Dashboard + Interactive Grid + Authorization Schemes).
+
+Repo: https://github.com/kelvinvelasquez-SDE/oracle-apex-portfolio
 
 ---
 
-## Post 3 — App APEX lista para demo
+## Post 3 — Cuando la demo pública esté arriba
 
 **Hook**
-Primera app APEX del portfolio: Gestión de Proyectos.
+Demo pública de Oracle APEX: módulo de Compras con aprobaciones.
 
 **Cuerpo**
-CRUD sobre tablas reales, reportes interactivos y base lista para roles/autorización.
-Demo pública: [URL demo]
+URL: https://apex.titancloud-enterprise.com  
+Stack: Oracle Database Free + APEX + ORDS + Docker + Caddy/HTTPS
 
-**CTA**
-¿Te interesa más el lado DBA o el lado low-code APEX?
+Lo que puedes observar:
+- KPIs de solicitudes
+- Consumo de presupuesto por centro de costo
+- Bandeja de aprobaciones pendientes
 
----
-
-## Hashtags sugeridos
-
-`#OracleAPEX` `#OracleDatabase` `#PLSQL` `#DBA` `#LowCode` `#Docker` `#Portfolio` `#OpenToWork`
+Si contratas perfiles Oracle: esto es evidencia de ejecución, no solo certificaciones.
