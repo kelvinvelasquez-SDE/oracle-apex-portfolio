@@ -16,3 +16,6 @@ apex_files/
 # Variables de entorno locales (no compartir)
 .env
 .env.local
+*.env
+VAULT.ENV
+vault.env
