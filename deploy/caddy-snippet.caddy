@@ -1,0 +1,6 @@
+# Pegar este bloque en /opt/proxy/Caddyfile del VPS
+# y crear el registro DNS A: apex.titancloud-enterprise.com -> IP del VPS
+
+apex.titancloud-enterprise.com {
+	reverse_proxy host.docker.internal:18083
+}

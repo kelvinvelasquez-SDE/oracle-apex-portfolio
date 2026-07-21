@@ -19,3 +19,7 @@ apex_files/
 *.env
 VAULT.ENV
 vault.env
+VAULT.ENV.*
+!VAULT.ENV.example
+.secrets/
+secrets/
