@@ -41,7 +41,9 @@ Covers request creation, approval routing by amount limit, cost-center budget co
 | Operations dashboard | https://apex.titancloud-enterprise.com/ |
 | KPI API | https://apex.titancloud-enterprise.com/ords/compras/ops/kpi |
 | Approval inbox API | https://apex.titancloud-enterprise.com/ords/compras/ops/bandeja |
-| APEX | https://apex.titancloud-enterprise.com/ords/apex |
+| APEX sign-in | https://apex.titancloud-enterprise.com/ords/r/apex/workspace-sign-in/oracle-apex-sign-in |
+
+APEX workspace: `COMPRAS` · user: `ADMIN` · demo password: `Welcome_12345#`
 
 ## Quick start (local)
 
