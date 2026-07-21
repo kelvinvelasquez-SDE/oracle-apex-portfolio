@@ -1,6 +1,4 @@
--- =============================================================================
--- PKG_COMPRAS: lógica de negocio (flujo de aprobación + presupuesto + auditoría)
--- =============================================================================
+-- PKG_COMPRAS + operational views
 ALTER SESSION SET CONTAINER = FREEPDB1;
 ALTER SESSION SET CURRENT_SCHEMA = compras_app;
 

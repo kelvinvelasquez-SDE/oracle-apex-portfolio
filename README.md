@@ -1,71 +1,77 @@
-# Oracle APEX Portfolio — Módulo Enterprise de Compras
+# Oracle APEX — Purchase Requisition Module
 
-Portfolio técnico de **alto impacto** para roles **Oracle APEX Developer / PL/SQL / DBA junior-mid**.
+Purchase request workflow for Oracle Database and Oracle APEX.
 
-No es un CRUD académico. Es un módulo cercano a lo que viven Finanzas, Compras y TI a diario:
+Covers request creation, approval routing by amount limit, cost-center budget control, and audit logging. Business rules live in PL/SQL (`PKG_COMPRAS`); APEX is the presentation layer.
 
-> **Solicitudes de Compra → Flujo de Aprobación → Control presupuestal → Auditoría**
+## Requirements
 
-## Repo
+- Docker Engine 24+
+- Docker Compose v2
+- ~8 GB free RAM for Oracle Database Free
 
-https://github.com/kelvinvelasquez-SDE/oracle-apex-portfolio
+## Stack
 
-## Qué demuestra (nivel empresa)
+- Oracle Database Free (23ai / 26ai)
+- Oracle REST Data Services (ORDS)
+- Oracle APEX 26.x
 
-| Capacidad | Evidencia en el repo |
-|-----------|----------------------|
-| Modelado relacional serio | `scripts/10_compras_schema.sql` |
-| Reglas de negocio en PL/SQL | `PKG_COMPRAS` en `scripts/11_compras_package.sql` |
-| Flujo de estados | BORRADOR → EN_APROBACION → APROBADA/RECHAZADA/CANCELADA |
-| Presupuesto por centro de costo | bloqueo si no hay disponible |
-| Aprobador por límite de monto | selección automática |
-| Auditoría de decisiones | `auditoria_eventos` |
-| Vistas operativas | bandeja, KPI, consumo presupuestal |
-| UI APEX (siguiente lab) | Dashboard + IR/IG + Authorization Schemes |
+## Repository layout
 
-## Labs
+```text
+.
+├── docker-compose.yml      # Local Oracle + ORDS
+├── scripts/
+│   ├── 01_schema.sql       # Schema COMPRAS_APP
+│   ├── 02_package.sql      # PKG_COMPRAS + views
+│   └── 03_seed.sql         # Sample data / scenarios
+├── docs/
+│   ├── architecture.md
+│   ├── package-api.md
+│   └── apex-ui.md
+├── deploy/                 # VPS / reverse-proxy notes
+└── apps/                   # APEX application exports
+```
 
-| Lab | Tema | Estado |
-|-----|------|--------|
-| [01 Schema Design](labs/01-schema-design/) | Modelo compras/aprobaciones | Listo |
-| [02 PL/SQL Workflow](labs/02-plsql-workflow/) | Package + escenarios | Listo |
-| [03 APEX Operations UI](labs/03-apex-operations-ui/) | App operativa | En construcción |
-| 04 Security & Roles | Authorization schemes | Pendiente |
-| 05 ORDS REST | API de estado de solicitud | Pendiente |
-
-## Quick start (local)
+## Quick start
 
 ```bash
 docker compose up -d
 
-docker exec -i oracle-apex-demo sqlplus -s sys/Welcome12345@FREEPDB1 as sysdba < scripts/10_compras_schema.sql
-docker exec -i oracle-apex-demo sqlplus -s sys/Welcome12345@FREEPDB1 as sysdba < scripts/11_compras_package.sql
-docker exec -i oracle-apex-demo sqlplus -s sys/Welcome12345@FREEPDB1 as sysdba < scripts/12_compras_seed_demo.sql
+# Wait until the database is healthy, then:
+docker exec -i oracle-apex-demo sqlplus -s sys/Welcome12345@FREEPDB1 as sysdba < scripts/01_schema.sql
+docker exec -i oracle-apex-demo sqlplus -s sys/Welcome12345@FREEPDB1 as sysdba < scripts/02_package.sql
+docker exec -i oracle-apex-demo sqlplus -s sys/Welcome12345@FREEPDB1 as sysdba < scripts/03_seed.sql
 ```
 
-APEX local: http://localhost:8080/ords/apex
+| Service | URL / endpoint |
+|---------|----------------|
+| APEX | http://localhost:8080/ords/apex |
+| ORDS | http://localhost:8080/ords |
+| Database | `localhost:1521/FREEPDB1` |
 
-## Demo pública
+Default local passwords are for development only. Change them before any shared or production use.
 
-URL objetivo: https://apex.titancloud-enterprise.com  
-Detalle de deploy: [deploy/README.md](deploy/README.md)
+## Domain model
 
-## Posts LinkedIn
+```text
+DEPARTAMENTOS ──< EMPLEADOS_APP
+CENTROS_COSTO ──< SOLICITUDES_COMPRA >── PROVEEDORES
+                        │
+                        ├── SOLICITUD_DETALLE
+                        ├── APROBACIONES
+                        └── AUDITORIA_EVENTOS
+```
 
-Borradores listos en [docs/LINKEDIN_POSTS.md](docs/LINKEDIN_POSTS.md)
+Request states: `BORRADOR` → `EN_APROBACION` → `APROBADA` | `RECHAZADA` | `CANCELADA` | `ORDENADA`
 
-## Stack
+## Documentation
 
-- Oracle Database Free 23ai/26ai
-- Oracle APEX 26.x
-- ORDS
-- Docker Compose
-- Caddy (HTTPS en VPS)
+- [Architecture](docs/architecture.md)
+- [Package API](docs/package-api.md)
+- [APEX UI notes](docs/apex-ui.md)
+- [Deployment](deploy/README.md)
 
-## Autor
+## License
 
-Kelvin Velásquez — [GitHub](https://github.com/kelvinvelasquez-SDE)
-
-## Licencia
-
-MIT para scripts/labs del portfolio. Oracle Database/APEX: términos de Oracle.
+MIT. Oracle Database and Oracle APEX remain subject to Oracle’s license terms.

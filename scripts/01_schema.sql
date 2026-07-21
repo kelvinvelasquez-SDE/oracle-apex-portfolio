@@ -1,8 +1,5 @@
--- =============================================================================
--- MÓDULO ENTERPRISE: Solicitudes de Compra con Flujo de Aprobación
--- Perfil: Oracle APEX Developer / PL/SQL Engineer
--- Caso de uso real: Purchase Requisition + Approval Workflow + Audit Trail
--- =============================================================================
+-- Schema: COMPRAS_APP
+-- Purchase requisitions, approvals, cost centers, audit tables
 ALTER SESSION SET CONTAINER = FREEPDB1;
 
 BEGIN

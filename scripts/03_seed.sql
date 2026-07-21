@@ -1,6 +1,4 @@
--- =============================================================================
--- Datos semilla + escenario demo realista (flujo completo)
--- =============================================================================
+-- Seed data and sample request scenarios
 ALTER SESSION SET CONTAINER = FREEPDB1;
 ALTER SESSION SET CURRENT_SCHEMA = compras_app;
 SET SERVEROUTPUT ON SIZE UNLIMITED;

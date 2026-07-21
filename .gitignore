@@ -1,25 +1,22 @@
-# Docker volumes locales
+# Local secrets
+.env
+.env.*
+!.env.example
+VAULT.ENV
+VAULT.ENV.*
+.secrets/
+secrets/
+_private/
+
+# Runtime / local artifacts
 oracle_oradata/
 ords_config/
 apex_files/
-
-# Logs y temporales
+apex/
+*.zip
 *.log
 *.tmp
 *.swp
 *.swo
 .DS_Store
-
-# Archivos de respaldo de APEX
 *.backup
-
-# Variables de entorno locales (no compartir)
-.env
-.env.local
-*.env
-VAULT.ENV
-vault.env
-VAULT.ENV.*
-!VAULT.ENV.example
-.secrets/
-secrets/

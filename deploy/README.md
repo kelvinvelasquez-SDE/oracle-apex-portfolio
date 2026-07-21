@@ -1,44 +1,45 @@
-# Deploy en VPS (demo pública)
+# Deployment
 
-## Objetivo
+Compose file for a host behind a reverse proxy: `docker-compose.vps.yml`.
 
-Publicar Oracle APEX detrás de Caddy con HTTPS en:
+## Ports
 
-`https://apex.titancloud-enterprise.com`
+| Port | Binding | Service |
+|------|---------|---------|
+| `1521` | `127.0.0.1` | Oracle listener (not public) |
+| `18083` | host | ORDS (proxied by Caddy) |
 
-## Prerrequisitos
+## Example Caddy site
 
-1. DNS A record: `apex.titancloud-enterprise.com` → IP del VPS
-2. Docker + Docker Compose en el VPS
-3. Proxy Caddy existente (`proxy-caddy-1`) con `host.docker.internal`
-
-## Pasos
-
-```bash
-# En el VPS
-mkdir -p /opt/apps/oracle-apex-portfolio
-# Subir este repo (scripts + deploy/) a esa ruta
-
-cd /opt/apps/oracle-apex-portfolio/deploy
-cp .env.example .env   # editar ORACLE_PWD / APEX_ADMIN_PWD
-docker compose -f docker-compose.vps.yml up -d
-
-# Agregar bloque Caddy (ver caddy-snippet.caddy)
-# Luego:
-docker exec proxy-caddy-1 caddy reload --config /etc/caddy/Caddyfile
+```caddy
+apex.example.com {
+	reverse_proxy host.docker.internal:18083
+}
 ```
 
-## Seguridad
+See `caddy-snippet.caddy` for a concrete host name used in this environment.
 
-- Oracle (1521) y ORDS solo escuchan en `127.0.0.1` del VPS.
-- El público entra solo por HTTPS vía Caddy.
-- No subir `.env` ni `VAULT.ENV` a GitHub.
+## Steps
 
-## Post-install APEX
+```bash
+cd deploy
+cp .env.example .env
+# set ORACLE_PWD and APEX_ADMIN_PWD
 
-Después del primer arranque (puede tardar 10–20 min por imágenes Oracle):
+docker compose -f docker-compose.vps.yml up -d
+```
 
-1. Instalar APEX en FREEPDB1 (si la imagen no lo trae).
-2. Crear workspace `GESTION_PROYECTOS`.
-3. Cargar scripts `01_create_schema.sql` y `03_load_data_clean.sql`.
-4. Crear app en App Builder y exportar a `apps/`.
+After the database is ready:
+
+```bash
+docker exec -i oracle-apex-portfolio sqlplus -s sys/${ORACLE_PWD}@FREEPDB1 as sysdba < ../scripts/01_schema.sql
+docker exec -i oracle-apex-portfolio sqlplus -s sys/${ORACLE_PWD}@FREEPDB1 as sysdba < ../scripts/02_package.sql
+docker exec -i oracle-apex-portfolio sqlplus -s sys/${ORACLE_PWD}@FREEPDB1 as sysdba < ../scripts/03_seed.sql
+```
+
+Install APEX in the PDB if the image does not include it, create a workspace mapped to `COMPRAS_APP`, then build or import the APEX application under `apps/`.
+
+## Notes
+
+- Do not commit `.env` or host vault files.
+- Prefer proxy TLS termination; keep the database port off the public interface.
