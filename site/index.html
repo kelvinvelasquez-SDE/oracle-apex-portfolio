@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Purchase Requisition — Oracle APEX Module</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="mark">ORCL</span>
+      <div>
+        <strong>Purchase Requisition</strong>
+        <small>Oracle Database · APEX · ORDS</small>
+      </div>
+    </div>
+    <nav>
+      <a href="/ords/apex" class="btn primary">Abrir APEX</a>
+      <a href="https://github.com/kelvinvelasquez-SDE/oracle-apex-portfolio" class="btn ghost" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Módulo operativo</p>
+      <h1>Solicitudes de compra con flujo de aprobación y control presupuestal</h1>
+      <p class="lead">
+        Backend en PL/SQL (<code>PKG_COMPRAS</code>): estados, límites de aprobación,
+        reserva de presupuesto y auditoría. Datos en vivo desde ORDS.
+      </p>
+    </section>
+
+    <section class="kpis" id="kpis" aria-live="polite">
+      <article><span>Total</span><strong id="k-total">—</strong></article>
+      <article><span>En aprobación</span><strong id="k-pending">—</strong></article>
+      <article><span>Aprobadas</span><strong id="k-approved">—</strong></article>
+      <article><span>Rechazadas</span><strong id="k-rejected">—</strong></article>
+      <article><span>Monto aprobado</span><strong id="k-amount">—</strong></article>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Bandeja de aprobación</h2>
+          <span class="tag">v_bandeja_aprobaciones</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Solicitud</th>
+                <th>Solicitante</th>
+                <th>Monto</th>
+                <th>Prioridad</th>
+                <th>Días</th>
+              </tr>
+            </thead>
+            <tbody id="bandeja-body">
+              <tr><td colspan="5">Cargando…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Consumo de presupuesto</h2>
+          <span class="tag">v_consumo_presupuesto</span>
+        </div>
+        <div id="budget-list" class="budget-list">Cargando…</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Solicitudes recientes</h2>
+        <span class="tag">solicitudes_compra</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Número</th>
+              <th>Estado</th>
+              <th>Prioridad</th>
+              <th>Monto</th>
+              <th>Solicitante</th>
+              <th>Motivo</th>
+            </tr>
+          </thead>
+          <tbody id="sol-body">
+            <tr><td colspan="6">Cargando…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel endpoints">
+      <h2>API ORDS</h2>
+      <ul>
+        <li><code>GET /ords/compras/ops/kpi</code></li>
+        <li><code>GET /ords/compras/ops/bandeja</code></li>
+        <li><code>GET /ords/compras/ops/presupuesto</code></li>
+        <li><code>GET /ords/compras/ops/solicitudes</code></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>Schema <code>COMPRAS_APP</code></span>
+    <span id="updated">—</span>
+  </footer>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

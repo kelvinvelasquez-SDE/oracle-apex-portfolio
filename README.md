@@ -29,11 +29,21 @@ Covers request creation, approval routing by amount limit, cost-center budget co
 │   ├── architecture.md
 │   ├── package-api.md
 │   └── apex-ui.md
+├── site/                   # Public operations dashboard
 ├── deploy/                 # VPS / reverse-proxy notes
 └── apps/                   # APEX application exports
 ```
 
-## Quick start
+## Live demo
+
+| Resource | URL |
+|----------|-----|
+| Operations dashboard | https://apex.titancloud-enterprise.com/ |
+| KPI API | https://apex.titancloud-enterprise.com/ords/compras/ops/kpi |
+| Approval inbox API | https://apex.titancloud-enterprise.com/ords/compras/ops/bandeja |
+| APEX | https://apex.titancloud-enterprise.com/ords/apex |
+
+## Quick start (local)
 
 ```bash
 docker compose up -d
@@ -42,10 +52,12 @@ docker compose up -d
 docker exec -i oracle-apex-demo sqlplus -s sys/Welcome12345@FREEPDB1 as sysdba < scripts/01_schema.sql
 docker exec -i oracle-apex-demo sqlplus -s sys/Welcome12345@FREEPDB1 as sysdba < scripts/02_package.sql
 docker exec -i oracle-apex-demo sqlplus -s sys/Welcome12345@FREEPDB1 as sysdba < scripts/03_seed.sql
+docker exec -i oracle-apex-demo sqlplus -s compras_app/Welcome12345@FREEPDB1 < scripts/04_ords_rest.sql
 ```
 
 | Service | URL / endpoint |
 |---------|----------------|
+| Dashboard | http://localhost:8080 is for ORDS; local static site is under `site/` |
 | APEX | http://localhost:8080/ords/apex |
 | ORDS | http://localhost:8080/ords |
 | Database | `localhost:1521/FREEPDB1` |
