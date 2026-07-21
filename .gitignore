@@ -1,0 +1,18 @@
+# Docker volumes locales
+oracle_oradata/
+ords_config/
+apex_files/
+
+# Logs y temporales
+*.log
+*.tmp
+*.swp
+*.swo
+.DS_Store
+
+# Archivos de respaldo de APEX
+*.backup
+
+# Variables de entorno locales (no compartir)
+.env
+.env.local

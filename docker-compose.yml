@@ -1,0 +1,47 @@
+services:
+  oracle:
+    image: container-registry.oracle.com/database/free:latest
+    container_name: oracle-apex-demo
+    hostname: oracle-apex-demo
+    ports:
+      - "1521:1521"
+      - "5500:5500"
+    environment:
+      ORACLE_PWD: Welcome12345
+    volumes:
+      - oracle_oradata:/opt/oracle/oradata
+    healthcheck:
+      test: ["CMD", "pgrep", "-f", "pmon"]
+      interval: 60s
+      timeout: 10s
+      retries: 10
+      start_period: 120s
+
+  ords:
+    image: container-registry.oracle.com/database/ords:latest
+    container_name: ords-apex-demo
+    hostname: ords-apex-demo
+    ports:
+      - "8080:8080"
+    environment:
+      DBHOST: oracle-apex-demo
+      DBPORT: 1521
+      DBSERVICENAME: FREEPDB1
+      ORACLE_PWD: Welcome12345
+      APEX_PWD: Welcome_12345#
+      ORDS_HTTP_PORT: 8080
+    volumes:
+      - ords_config:/etc/ords/config
+    depends_on:
+      oracle:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/ords/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 30
+      start_period: 120s
+
+volumes:
+  oracle_oradata:
+  ords_config:
